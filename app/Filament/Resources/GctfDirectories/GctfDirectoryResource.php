@@ -15,6 +15,8 @@ use App\Filament\Resources\GctfDirectories\Pages\CreateGctfDirectory;
 use App\Filament\Resources\GctfDirectories\Pages\ListGctfDirectories;
 use App\Filament\Resources\GctfDirectories\Schemas\GctfDirectoryForm;
 use App\Filament\Resources\GctfDirectories\Tables\GctfDirectoriesTable;
+use Symfony\Component\Console\Input\Input;
+use Illuminate\Database\Eloquent\Builder;
 
 class GctfDirectoryResource extends Resource
 {
@@ -45,6 +47,7 @@ class GctfDirectoryResource extends Resource
         return GctfDirectoriesTable::configure($table);
     }   
 
+
     
 
     public static function getRelations(): array
@@ -63,4 +66,10 @@ class GctfDirectoryResource extends Resource
             'edit' => EditGctfDirectory::route('/{record}/edit'),
         ];
     }
+    public static function getEloquentQuery(): Builder
+{
+    return parent::getEloquentQuery()
+        ->withoutGlobalScopes()  // إذا كان هناك scopes
+        ->orderBy('created_at', 'desc');  // ترتيب حسب التاريخ
+}
 }

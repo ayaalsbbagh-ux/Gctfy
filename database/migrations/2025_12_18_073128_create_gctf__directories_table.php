@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('gctf__directories', function (Blueprint $table) {
-            $table->id('dno');
+            $table->id('dno')->default(1);
             $table->string('dname')->unique();
             $table->string('dfloor');
-           
+
             $table->timestamps();
         });
     }

@@ -10,21 +10,18 @@ class GctfDirectory extends Model
     use SoftDeletes;
     
     protected $table = 'gctf__directories';
-    protected $primaryKey = 'dno'; // ← هذا السطر مهم
+    protected $primaryKey = 'dno';
+     // ← هذا السطر مهم
     protected $fillable = [
         'dname',
         'dfloor', 
-        'dbuilding',
-        'dmanager',
-        'dphone',
-        'ddescription',];
+       ];
     public $incrementing = true; // عمود dno هو auto-increment
     public $timestamps = true;
     
     // العلاقات
-    public function employees()
+    public function directory()
     {
-        return $this->hasMany(GctfEmployee::class, 'Getf_Directory_id');
-      //  return $this->hasMany(GctfEmployee::class, 'Gctf_Directory_id', 'dno');
+        return $this->belongsTo(GctfDirectory::class, 'Getf_Directory_id');
     }
 }

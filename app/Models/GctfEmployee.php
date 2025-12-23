@@ -11,8 +11,10 @@ class GctfEmployee extends Model
     protected $fillable = [
         'ename',
         'elastname',];
-        public function directory()
+        public function employees()
         {
-            return $this->belongsTo(GctfDirectory::class, 'Getf_Directory_id');
+            return $this->hasMany(GctfEmployee::class, 'Getf_Directory_id');
+          //  return $this->hasMany(GctfEmployee::class, 'Gctf_Directory_id', 'dno');
         }
+       
 }
